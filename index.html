@@ -64,6 +64,23 @@ body[data-subject=historia] .filters{flex-wrap:wrap}
 .compact .macro-heading strong{font-size:22px}
 @media(max-width:420px){.macro-heading{padding:12px}.macro-heading h2{font-size:17px}.macro-heading strong{font-size:22px}body[data-subject=historia] .filter{font-size:11px;padding:7px 2px}}
 @media print{.macro-heading{break-after:avoid;margin-top:14px}.macro-heading strong,.priority-mark{color:#333}}
+
+/* Geography's territorial context and complementary skills. */
+.geo-context{padding:16px 18px;margin-top:13px;border-radius:15px}
+.geo-context[hidden]{display:none}
+.geo-context-labels{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.geo-context-labels div:last-child{text-align:right}
+.geo-context-labels span{display:block;color:var(--muted);font-size:11px}
+.geo-context-labels strong{display:block;color:var(--blue);font-size:23px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.geo-territory-bar{display:flex;height:7px;overflow:hidden;border-radius:99px;margin-top:9px}
+.geo-territory-bar span:first-child{width:64.5%;background:var(--subject-logo-a)}
+.geo-territory-bar span:last-child{width:35.5%;background:var(--subject-logo-b)}
+.geo-context p,.macro-note{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+body[data-subject=geografia] .filters{flex-wrap:wrap}
+.compact .geo-context{padding:10px 12px;margin-top:8px}
+.compact .geo-context-labels strong{font-size:19px}
+@media(max-width:420px){.geo-context{padding:12px}.geo-context-labels strong{font-size:20px}body[data-subject=geografia] .filter{font-size:11px;padding:7px 2px}}
+@media print{.geo-context-labels strong{color:#333}.geo-context p,.macro-note{color:#444}}
 </style>
 </head>
 <body><main class="shell">
@@ -74,8 +91,9 @@ body[data-subject=historia] .filters{flex-wrap:wrap}
   <a href="?materia=geografia" data-subject="geografia"><span class="subject-dot"></span>Geografia</a>
 </nav>
 <section class="hero glass" aria-label="Resumo de progresso"><div><div class="eyebrow" id="subjectLabel">Segunda fase · Matemática</div><h1>Um tópico<br>de cada vez.</h1><p>Controle sua revisão, acompanhe as incidências e marque cada conteúdo estudado.</p></div><div class="progress-ring" role="img" id="ring" aria-label="0% concluído"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-bg" cx="50" cy="50" r="43" fill="none" stroke-width="7"/><circle id="ringFill" class="ring-fill" cx="50" cy="50" r="43" fill="none" stroke-width="7" pathLength="100"/></svg><div><div id="percent" class="ring-value">0%</div><div class="ring-label">concluído</div></div></div><div class="stats" aria-live="polite"><div class="stat"><strong id="doneCount">0</strong><span>Estudados</span></div><div class="stat"><strong id="pendingCount">0</strong><span>Pendentes</span></div><div class="stat"><strong id="totalCount">0</strong><span>Total de tópicos</span></div></div></section>
+<section class="geo-context glass" id="geoContext" aria-label="Abrangência territorial do levantamento de Geografia" hidden><div class="eyebrow">Recorte territorial · levantamento separado</div><div class="geo-context-labels"><div><span>Geografia do Brasil</span><strong>64,5%</strong></div><div><span>Geografia Geral</span><strong>35,5%</strong></div></div><div class="geo-territory-bar" aria-hidden="true"><span></span><span></span></div><p>Priorize as aplicações à realidade brasileira. Este recorte não é somado ao índice temático.</p></section>
 <section class="toolbar" aria-label="Filtrar conteúdos"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Buscar conteúdo..." aria-label="Buscar conteúdo" autocomplete="off"></label><div class="filters" aria-label="Status dos conteúdos"><button class="filter" data-filter="all" aria-pressed="true">Todos</button><button class="filter" data-filter="pending" aria-pressed="false">Pendentes</button><button class="filter" data-filter="done" aria-pressed="false">Concluídos</button><button class="filter" data-filter="priority" aria-pressed="false" hidden>Prioritários</button></div></section><div class="meta"><span id="resultCount" aria-live="polite"></span><button id="collapseAll" class="linkbutton">Recolher todos</button></div>
-<section class="groups" id="groups" aria-label="Checklist de matemática"><div class="empty glass" id="empty" hidden>Nenhum conteúdo encontrado. Tente outro filtro ou busca.</div></section><footer><p id="incidenceNote"><strong>Sobre as incidências:</strong> percentuais dos dois levantamentos enviados. Os recortes podem ter abrangências diferentes; “—” significa informação não disponível, não zero. O progresso mede tópicos marcados, não a cobertura estatística da prova.</p><p id="historyNote" hidden><strong>Sobre o índice:</strong> média de dois levantamentos quantitativos normalizados, com categorias coloniais e ditaduras divididas igualmente entre Brasil e América. A terceira fonte, qualitativa, complementa os conteúdos. O índice é uma estimativa estratégica, não a probabilidade de cobrança; não há percentuais específicos por período. Tópicos destacados são prioridades de revisão.</p><span id="saveStatus" class="save" role="status">● Progresso salvo neste navegador</span></footer></main><input type="file" accept="application/json,.json" id="fileInput" hidden><div id="toast" class="toast" role="status"></div>
+<section class="groups" id="groups" aria-label="Checklist de matemática"><div class="empty glass" id="empty" hidden>Nenhum conteúdo encontrado. Tente outro filtro ou busca.</div></section><footer><p id="incidenceNote"><strong>Sobre as incidências:</strong> percentuais dos dois levantamentos enviados. Os recortes podem ter abrangências diferentes; “—” significa informação não disponível, não zero. O progresso mede tópicos marcados, não a cobertura estatística da prova.</p><p id="historyNote" hidden><strong>Sobre o índice:</strong> média de dois levantamentos quantitativos normalizados, com categorias coloniais e ditaduras divididas igualmente entre Brasil e América. A terceira fonte, qualitativa, complementa os conteúdos. O índice é uma estimativa estratégica, não a probabilidade de cobrança; não há percentuais específicos por período. Tópicos destacados são prioridades de revisão.</p><p id="geographyNote" hidden><strong>Sobre o índice:</strong> os percentuais temáticos visíveis somam 95,2%; foram agrupados e normalizados para 100% (99,9% após arredondamento). Os demais levantamentos complementam os tópicos e a prioridade qualitativa; o recorte territorial é apresentado separadamente. O índice não é uma probabilidade oficial de cobrança. O bloco de habilidades não possui incidência temática e suas seis marcações entram no progresso geral junto com os conteúdos.</p><span id="saveStatus" class="save" role="status">● Progresso salvo neste navegador</span></footer></main><input type="file" accept="application/json,.json" id="fileInput" hidden><div id="toast" class="toast" role="status"></div>
 <script>
 'use strict';
 const mathData=[
@@ -251,11 +269,214 @@ const historyData=[
   }
 ];
 const historyMacros={"brasil":{"name":"História do Brasil","index":"44,6%"},"geral":{"name":"História Geral","index":"43,3%"},"america":{"name":"História da América","index":"12,1%"}};
+const geographyData=[
+  {
+    "id": "geo-clima",
+    "name": "Climatologia",
+    "macro": "fisica",
+    "items": [
+      "Atmosfera",
+      "Clima brasileiro",
+      "Clima mundial"
+    ],
+    "priority": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "geo-geologia",
+    "name": "Geologia e relevo",
+    "macro": "fisica",
+    "items": [
+      "Geologia",
+      "Relevo brasileiro",
+      "Solos"
+    ],
+    "priority": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "geo-hidro",
+    "name": "Hidrografia",
+    "macro": "fisica",
+    "items": [
+      "Hidrografia brasileira",
+      "Hidrografia mundial",
+      "Recursos hídricos"
+    ],
+    "priority": []
+  },
+  {
+    "id": "geo-ambiente",
+    "name": "Biogeografia e meio ambiente",
+    "macro": "fisica",
+    "items": [
+      "Vegetação brasileira",
+      "Vegetação mundial",
+      "Questões ambientais",
+      "Preservação ambiental",
+      "Biodiversidade"
+    ],
+    "priority": [
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "geo-geopolitica",
+    "name": "Geopolítica e relações internacionais",
+    "macro": "geopolitica",
+    "items": [
+      "Geopolítica global",
+      "Blocos econômicos",
+      "China: geopolítica e conflitos",
+      "Rússia: geopolítica e conflitos",
+      "Índia: geopolítica e conflitos"
+    ],
+    "priority": [
+      0,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "geo-mundo",
+    "name": "Geografia regional mundial",
+    "macro": "geopolitica",
+    "items": [
+      "África: aspectos socioeconômicos, políticos e conflitos",
+      "Oriente Médio",
+      "Europa",
+      "América do Norte",
+      "Sudeste Asiático",
+      "Japão"
+    ],
+    "priority": [
+      0
+    ]
+  },
+  {
+    "id": "geo-cartografia",
+    "name": "Cartografia",
+    "macro": "cartografia",
+    "items": [
+      "Cartografia"
+    ],
+    "priority": [
+      0
+    ]
+  },
+  {
+    "id": "geo-conceitos",
+    "name": "Conceitos geográficos",
+    "macro": "cartografia",
+    "items": [
+      "Espaço geográfico"
+    ],
+    "priority": []
+  },
+  {
+    "id": "geo-energia",
+    "name": "Energia e recursos naturais",
+    "macro": "economica",
+    "items": [
+      "Fontes de energia no Brasil",
+      "Fontes de energia no mundo",
+      "Extrativismo mineral"
+    ],
+    "priority": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "geo-agraria",
+    "name": "Geografia agrária",
+    "macro": "economica",
+    "items": [
+      "Agropecuária brasileira",
+      "Agropecuária mundial",
+      "Geografia agrária"
+    ],
+    "priority": []
+  },
+  {
+    "id": "geo-infra",
+    "name": "Economia e infraestrutura",
+    "macro": "economica",
+    "items": [
+      "Redes de transporte",
+      "Redes de comunicação",
+      "Política econômica brasileira",
+      "Comércio exterior brasileiro",
+      "Comércio exterior mundial",
+      "Turismo, lazer e entretenimento"
+    ],
+    "priority": [
+      0
+    ]
+  },
+  {
+    "id": "geo-demografia",
+    "name": "Demografia",
+    "macro": "humana",
+    "items": [
+      "População brasileira",
+      "População mundial",
+      "Demografia"
+    ],
+    "priority": []
+  },
+  {
+    "id": "geo-urbanizacao",
+    "name": "Urbanização",
+    "macro": "humana",
+    "items": [
+      "Urbanização brasileira",
+      "Urbanização mundial"
+    ],
+    "priority": []
+  },
+  {
+    "id": "geo-brasil",
+    "name": "Geografia regional do Brasil",
+    "macro": "humana",
+    "items": [
+      "Regionalização do Brasil",
+      "Regiões brasileiras"
+    ],
+    "priority": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "geo-habilidades",
+    "name": "Interpretação e análise geográfica",
+    "macro": "habilidades",
+    "items": [
+      "Interpretação de mapas",
+      "Interpretação de gráficos",
+      "Interpretação de tabelas",
+      "Interpretação de imagens",
+      "Interpretação de figuras e esquemas",
+      "Explicação e relação entre fenômenos geográficos"
+    ],
+    "priority": []
+  }
+];
+const geographyMacros={"fisica":{"name":"Geografia física e ambiental","index":"39,2%"},"geopolitica":{"name":"Geopolítica mundial","index":"21,7%"},"cartografia":{"name":"Cartografia e espaço geográfico","index":"13,0%"},"economica":{"name":"Geografia econômica","index":"13,0%"},"humana":{"name":"Geografia humana e regional","index":"13,0%"},"habilidades":{"name":"Habilidades para a prova","index":null,"label":"Treino complementar","note":"Cerca de 90% das questões analisadas usam recursos visuais, segundo o levantamento qualitativo."}};
 const macroHeaders=new Map();
 const subjects={
   matematica:{name:'Matemática',symbol:'∑',data:mathData},
-  historia:{name:'História',symbol:'H',data:historyData},
-  geografia:{name:'Geografia',symbol:'G',data:[]}
+  historia:{name:'História',symbol:'H',data:historyData,macros:historyMacros},
+  geografia:{name:'Geografia',symbol:'G',data:geographyData,macros:geographyMacros}
 };
 let subject='matematica',data=mathData,key='fuvest2027-matematica-v1',valid=new Set(),total=0;
 function subjectFromURL(){const value=new URL(location.href).searchParams.get('materia');return Object.prototype.hasOwnProperty.call(subjects,value)?value:'matematica';}
@@ -266,8 +487,8 @@ function save(){try{localStorage.setItem(key,JSON.stringify({checked:[...checked
 function status(){$('saveStatus').textContent=storageOK?'● Progresso salvo neste navegador':'⚠ Salvamento indisponível. Exporte um backup.';}
 function notify(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2700);}
 const cards=new Map();
-function build(){data.forEach((g,i)=>{if(g.macro&&!macroHeaders.has(g.macro)){const header=document.createElement('div');header.className='macro-heading glass';header.innerHTML=`<div><div class="eyebrow">Índice consolidado de prioridade</div><h2>${historyMacros[g.macro].name}</h2><span class="macro-count"></span></div><strong>${historyMacros[g.macro].index}</strong>`;$('groups').insertBefore(header,$('empty'));macroHeaders.set(g.macro,header);}const card=document.createElement('article');card.className='group glass';card.style.setProperty('--i',i);card.innerHTML=`<div class="group-head"><div class="group-title"><button class="collapse" aria-expanded="true" aria-controls="items-${g.id}"><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><h2>${g.name}</h2></button><span class="group-count"></span></div>${g.macro?'':`<div class="incidence"><div class="inc"><small>Levantamento 1</small><strong>${g.a}</strong></div><div class="inc"><small>Levantamento 2</small><strong>${g.b}</strong></div></div>`}<div class="bar" aria-hidden="true"><span></span></div></div><div class="items" id="items-${g.id}"><div class="items-inner"></div></div>`;const inner=card.querySelector('.items-inner');const tasks=g.items.map((text,j)=>{const id=g.id+'-'+j;const label=document.createElement('label');label.className='task';const input=document.createElement('input');input.type='checkbox';input.id=id;const span=document.createElement('span');span.textContent=text;const priority=!!g.priority?.includes(j);if(priority){label.classList.add('priority-task');const mark=document.createElement('span');mark.className='priority-mark';mark.textContent='★';mark.setAttribute('aria-label','Prioritário');label.append(input,span,mark);}else label.append(input,span);inner.append(label);input.addEventListener('change',()=>{if(input.checked)checked.add(id);else checked.delete(id);save();update();});return{label,input,id,text,priority};});card.querySelector('.collapse').addEventListener('click',()=>{if(collapsed.has(g.id))collapsed.delete(g.id);else collapsed.add(g.id);save();update();});$('groups').insertBefore(card,$('empty'));cards.set(g.id,{card,tasks});});}
-function update(){const n=checked.size,p=total?Math.round(n/total*100):0;$('percent').textContent=total?p+'%':'—';$('ringFill').style.strokeDashoffset=total?100-n/total*100:100;$('ring').setAttribute('aria-label',total?p+'% concluído':'Sem tópicos cadastrados');$('doneCount').textContent=n;$('pendingCount').textContent=total-n;$('totalCount').textContent=total;let shown=0,shownGroups=0;for(const g of data){const {card,tasks}=cards.get(g.id);let count=0,vis=0;const groupMatch=normalize(g.name).includes(query)||(g.macro&&normalize(historyMacros[g.macro].name).includes(query));for(const t of tasks){const done=checked.has(t.id);t.input.checked=done;if(done)count++;const visible=(groupMatch||normalize(t.text).includes(query))&&(filter==='all'||(filter==='priority'?t.priority:filter==='done'?done:!done));t.label.hidden=!visible;if(visible)vis++;}shown+=vis;if(vis)shownGroups++;card.hidden=!vis;const closed=collapsed.has(g.id);card.classList.toggle('closed',closed);card.querySelector('.collapse').setAttribute('aria-expanded',String(!closed));card.querySelector('.items').inert=closed;card.querySelector('.group-count').textContent=count+'/'+tasks.length;card.querySelector('.bar span').style.width=count/tasks.length*100+'%';card.classList.toggle('complete',count===tasks.length);} for(const [macro,header] of macroHeaders){const groups=data.filter(g=>g.macro===macro);const tasks=groups.flatMap(g=>cards.get(g.id).tasks);const n=tasks.filter(t=>checked.has(t.id)).length;header.querySelector('.macro-count').textContent=n+'/'+tasks.length+' conteúdos estudados';header.hidden=!groups.some(g=>!cards.get(g.id).card.hidden);} $('resultCount').textContent=`${shown} ${shown===1?'tópico':'tópicos'} · ${shownGroups} ${shownGroups===1?'tema':'temas'}`;$('empty').hidden=shown!==0;$('empty').textContent=total?'Nenhum conteúdo encontrado. Tente outro filtro ou busca.':'A lista de '+subjects[subject].name+' será adicionada em breve. Seus conteúdos aparecerão aqui.';$('collapseAll').textContent=data.length&&collapsed.size===data.length?'Expandir todos':'Recolher todos';document.body.classList.toggle('compact',compact);$('compact').setAttribute('aria-pressed',String(compact));status();}
+function build(){data.forEach((g,i)=>{if(g.macro&&!macroHeaders.has(g.macro)){const header=document.createElement('div');header.className='macro-heading glass';const m=subjects[subject].macros[g.macro];header.innerHTML=`<div><div class="eyebrow">${m.label||'Índice consolidado de prioridade'}</div><h2>${m.name}</h2><span class="macro-count"></span>${m.note?`<p class="macro-note">${m.note}</p>`:''}</div>${m.index?`<strong>${m.index}</strong>`:''}`;$('groups').insertBefore(header,$('empty'));macroHeaders.set(g.macro,header);}const card=document.createElement('article');card.className='group glass';card.style.setProperty('--i',i);card.innerHTML=`<div class="group-head"><div class="group-title"><button class="collapse" aria-expanded="true" aria-controls="items-${g.id}"><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><h2>${g.name}</h2></button><span class="group-count"></span></div>${g.macro?'':`<div class="incidence"><div class="inc"><small>Levantamento 1</small><strong>${g.a}</strong></div><div class="inc"><small>Levantamento 2</small><strong>${g.b}</strong></div></div>`}<div class="bar" aria-hidden="true"><span></span></div></div><div class="items" id="items-${g.id}"><div class="items-inner"></div></div>`;const inner=card.querySelector('.items-inner');const tasks=g.items.map((text,j)=>{const id=g.id+'-'+j;const label=document.createElement('label');label.className='task';const input=document.createElement('input');input.type='checkbox';input.id=id;const span=document.createElement('span');span.textContent=text;const priority=!!g.priority?.includes(j);if(priority){label.classList.add('priority-task');const mark=document.createElement('span');mark.className='priority-mark';mark.textContent='★';mark.setAttribute('aria-label','Prioritário');label.append(input,span,mark);}else label.append(input,span);inner.append(label);input.addEventListener('change',()=>{if(input.checked)checked.add(id);else checked.delete(id);save();update();});return{label,input,id,text,priority};});card.querySelector('.collapse').addEventListener('click',()=>{if(collapsed.has(g.id))collapsed.delete(g.id);else collapsed.add(g.id);save();update();});$('groups').insertBefore(card,$('empty'));cards.set(g.id,{card,tasks});});}
+function update(){const n=checked.size,p=total?Math.round(n/total*100):0;$('percent').textContent=total?p+'%':'—';$('ringFill').style.strokeDashoffset=total?100-n/total*100:100;$('ring').setAttribute('aria-label',total?p+'% concluído':'Sem tópicos cadastrados');$('doneCount').textContent=n;$('pendingCount').textContent=total-n;$('totalCount').textContent=total;let shown=0,shownGroups=0;for(const g of data){const {card,tasks}=cards.get(g.id);let count=0,vis=0;const groupMatch=normalize(g.name).includes(query)||(g.macro&&normalize(subjects[subject].macros[g.macro].name).includes(query));for(const t of tasks){const done=checked.has(t.id);t.input.checked=done;if(done)count++;const visible=(groupMatch||normalize(t.text).includes(query))&&(filter==='all'||(filter==='priority'?t.priority:filter==='done'?done:!done));t.label.hidden=!visible;if(visible)vis++;}shown+=vis;if(vis)shownGroups++;card.hidden=!vis;const closed=collapsed.has(g.id);card.classList.toggle('closed',closed);card.querySelector('.collapse').setAttribute('aria-expanded',String(!closed));card.querySelector('.items').inert=closed;card.querySelector('.group-count').textContent=count+'/'+tasks.length;card.querySelector('.bar span').style.width=count/tasks.length*100+'%';card.classList.toggle('complete',count===tasks.length);} for(const [macro,header] of macroHeaders){const groups=data.filter(g=>g.macro===macro);const tasks=groups.flatMap(g=>cards.get(g.id).tasks);const n=tasks.filter(t=>checked.has(t.id)).length;header.querySelector('.macro-count').textContent=n+'/'+tasks.length+' conteúdos estudados';header.hidden=!groups.some(g=>!cards.get(g.id).card.hidden);} $('resultCount').textContent=`${shown} ${shown===1?'tópico':'tópicos'} · ${shownGroups} ${shownGroups===1?'tema':'temas'}`;$('empty').hidden=shown!==0;$('empty').textContent=total?'Nenhum conteúdo encontrado. Tente outro filtro ou busca.':'A lista de '+subjects[subject].name+' será adicionada em breve. Seus conteúdos aparecerão aqui.';$('collapseAll').textContent=data.length&&collapsed.size===data.length?'Expandir todos':'Recolher todos';document.body.classList.toggle('compact',compact);$('compact').setAttribute('aria-pressed',String(compact));status();}
 $('search').addEventListener('input',e=>{query=normalize(e.target.value);if(query)collapsed.clear();update();});document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(filter!=='all')collapsed.clear();update();}));$('compact').addEventListener('click',()=>{compact=!compact;save();update();});$('collapseAll').addEventListener('click',()=>{collapsed=collapsed.size===data.length?new Set():new Set(data.map(g=>g.id));save();update();});
 function closeMenu(){$('menu').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');}$('menuBtn').addEventListener('click',()=>{const open=$('menu').hidden;$('menu').hidden=!open;$('menuBtn').setAttribute('aria-expanded',String(open));});document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))closeMenu();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){closeMenu();$('menuBtn').focus();}});
 $('export').addEventListener('click',()=>{closeMenu();const blob=new Blob([JSON.stringify({app:key,version:1,exportedAt:new Date().toISOString(),checked:[...checked]},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fuvest-progresso-'+(subject==='matematica'?'':subject+'-')+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Backup exportado.');});$('import').addEventListener('click',()=>{closeMenu();$('fileInput').click();});$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const targetKey=key;const s=JSON.parse(await f.text());if(targetKey!==key)throw Error('subject changed');if(s.app!==key||s.version!==1||!Array.isArray(s.checked)||!s.checked.every(x=>valid.has(x)))throw Error('invalid');if(confirm('Substituir as marcações atuais pelo progresso do backup?')){checked=new Set(s.checked);save();update();notify('Progresso importado.');}}catch{notify('Arquivo inválido. Selecione um backup deste checklist.');}finally{e.target.value='';}});$('reset').addEventListener('click',()=>{closeMenu();if(confirm('Zerar todas as marcações? Esta ação não pode ser desfeita sem um backup.')){checked.clear();save();update();notify('Marcações zeradas.');}});$('print').addEventListener('click',()=>{closeMenu();window.print();});
@@ -285,9 +506,9 @@ window.addEventListener('storage',e=>{if(e.key===key){checked.clear();collapsed.
   $('subjectLogo').textContent=subjects[next].symbol;
   $('subjectLabel').textContent='Segunda fase · '+subjects[next].name;
   $('groups').setAttribute('aria-label','Checklist de '+subjects[next].name);
-  $('incidenceNote').hidden=!total||next==='historia';$('historyNote').hidden=next!=='historia';
+  $('incidenceNote').hidden=!total||next!=='matematica';$('historyNote').hidden=next!=='historia';$('geographyNote').hidden=next!=='geografia';$('geoContext').hidden=next!=='geografia';
   $('search').value='';$('search').disabled=!total;
-  document.querySelectorAll('.filter').forEach(b=>{b.disabled=!total;b.hidden=b.dataset.filter==='priority'&&next!=='historia';b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));});
+  document.querySelectorAll('.filter').forEach(b=>{b.disabled=!total;b.hidden=b.dataset.filter==='priority'&&next==='matematica';b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));});
   for(const id of ['collapseAll','export','import','reset'])$(id).disabled=!total;
   document.querySelectorAll('.subject-nav a').forEach(a=>{if(a.dataset.subject===next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   cards.forEach(({card})=>card.remove());cards.clear();macroHeaders.forEach(header=>header.remove());macroHeaders.clear();build();update();
