@@ -109,35 +109,47 @@ body[data-subject=literatura]{--subject-glow-a:#432764;--subject-glow-b:#352051;
 @media print{.geo-list-nav{display:none}.geo-questions{background:#f5f5f5;border-color:#ddd}.geo-questions strong,.geo-questions small{color:#333}}
 
 /* Study time: isolated from checklist state. */
-.subject-nav a[data-study-clock]{--nav-color:#e2e8ff}
+.subject-nav a[data-study-clock]{--nav-color:#f5a6b7}
 .subject-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:650px){.subject-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-nav a[data-study-clock]{grid-column:1/-1}}
 .compact .subject-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 .compact .subject-nav a[data-study-clock]{grid-column:1/-1}
 #studyChecklistView[hidden],#studyClockView[hidden],#studyClockMini[hidden]{display:none!important}
-body.study-clock-open{background:#050509;background-attachment:fixed}
-body.study-clock-open .tools{visibility:hidden}
-.study-clock{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(390px,69vh,770px);min-height:clamp(390px,69svh,770px);display:grid;place-items:center;padding:28px 10px;background:#050509;border:1px solid #ffffff17;border-radius:24px;box-shadow:0 20px 70px #0008;animation:arrive .45s ease both}
-.clock-aurora{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
-.clock-aurora i{position:absolute;display:block;width:65%;aspect-ratio:1;border-radius:50%;filter:blur(clamp(32px,7vw,100px));opacity:.65;mix-blend-mode:screen;will-change:transform}
-.clock-aurora i:nth-child(1){background:#244ac9;top:-25%;left:-15%;animation:clockFlowA 23s ease-in-out infinite alternate}
-.clock-aurora i:nth-child(2){background:#8a36bb;bottom:-40%;right:-10%;animation:clockFlowB 29s ease-in-out infinite alternate}
-.clock-aurora i:nth-child(3){background:#078d94;width:45%;top:32%;left:40%;animation:clockFlowC 19s ease-in-out infinite alternate;opacity:.45}
-.clock-aurora:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#05050975 0%,transparent 75%)}
-@keyframes clockFlowA{0%{transform:translate(-8%,-8%) scale(.9)}50%{transform:translate(65%,55%) scale(1.15)}100%{transform:translate(135%,10%) scale(.95)}}
-@keyframes clockFlowB{0%{transform:translate(0,5%) scale(1.05)}50%{transform:translate(-75%,-65%) scale(.95)}100%{transform:translate(-135%,-15%) scale(1.1)}}
-@keyframes clockFlowC{0%{transform:translate(25%,-35%) scale(.85)}50%{transform:translate(-80%,10%) scale(1.15)}100%{transform:translate(15%,45%) scale(.9)}}
-@media(prefers-reduced-motion:reduce){.clock-aurora i,.study-clock{animation:none!important}}
-.clock-content{position:relative;width:100%;text-align:center;display:grid;justify-items:center;gap:clamp(16px,4vh,32px);color:#f5f5ff}
-.clock-content h1{margin:0;font-size:12px;font-weight:650;letter-spacing:.21em;text-transform:uppercase;color:#c6cde5}
-.clock-digits{font-size:clamp(36px,13vw,156px);line-height:1.12;font-weight:650;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap;max-width:100%;text-shadow:0 4px 42px #0009}
-.clock-state{color:#d3d6e6;font-size:13px;min-height:18px;margin:0}
-.clock-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.clock-action{font-size:14px;font-weight:650;min-height:46px;padding:12px 24px;border-radius:13px;border:1px solid #ffffff26;background:#ffffff12;color:#f5f5ff;backdrop-filter:blur(14px)}
-.clock-action.primary{background:#f2f3ff;color:#131522;border-color:transparent;min-width:130px}
-.clock-action:hover:not(:disabled){filter:brightness(1.1)}
-.clock-note{font-size:12px;line-height:1.5;color:#c2c7d9;margin:0;max-width:360px}
-.compact .clock-digits{font-size:clamp(34px,11vw,74px)}
+body.study-clock-open{background:#050407;overflow:hidden}
+.study-clock{position:fixed;inset:0;z-index:20;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;width:100vw;min-height:100vh;min-height:100dvh;padding:clamp(18px,3vw,38px);background:#050407;color:#fff}
+.study-clock:fullscreen{width:100%;height:100%;min-height:100%}
+.clock-aurora{position:absolute;inset:-18%;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,#370c1b7a 0%,#12070d55 33%,transparent 66%)}
+.clock-aurora i{position:absolute;display:block;width:55%;aspect-ratio:1;border-radius:50%;filter:blur(clamp(55px,8vw,150px));opacity:.36;will-change:transform}
+.clock-aurora i:nth-child(1){background:#8c183d;top:8%;left:9%;animation:clockFlowA 27s ease-in-out infinite alternate}
+.clock-aurora i:nth-child(2){background:#55255f;bottom:0;right:8%;animation:clockFlowB 31s ease-in-out infinite alternate}
+.clock-aurora i:nth-child(3){background:#be5167;width:30%;top:40%;left:43%;animation:clockFlowC 23s ease-in-out infinite alternate;opacity:.16}
+.clock-aurora:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 0%,#050407a8 68%,#050407 100%)}
+@keyframes clockFlowA{from{transform:translate(-8%,-5%) scale(.9)}to{transform:translate(55%,30%) scale(1.2)}}
+@keyframes clockFlowB{from{transform:translate(8%,5%) scale(1.15)}to{transform:translate(-55%,-30%) scale(.9)}}
+@keyframes clockFlowC{from{transform:translate(-20%,10%)}to{transform:translate(50%,-30%)}}
+.clock-top,.clock-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+.clock-brand{font-size:13px;font-weight:750;letter-spacing:.08em;color:#fff}
+.clock-brand span{color:#f19aaf}
+.clock-top-actions{display:flex;gap:8px}
+.clock-text-button{border:1px solid #ffffff25;background:#ffffff0a;color:#ede8ee;border-radius:999px;min-height:40px;padding:8px 15px;font-size:12px;font-weight:650;backdrop-filter:blur(10px)}
+.clock-text-button:hover,.clock-action:hover:not(:disabled){background:#ffffff1a}
+.clock-content{position:relative;align-self:center;width:100%;text-align:center;display:grid;justify-items:center;gap:clamp(13px,2.4vh,24px);padding:12px 0 20px}
+.clock-subject-label{display:grid;gap:7px;justify-items:center;color:#e8dfe6;font-size:clamp(13px,1.5vw,18px)}
+.clock-subject-label select{appearance:none;max-width:min(80vw,260px);border:1px solid #ffffff24;border-radius:999px;background:#ffffff0c;color:#fff;padding:8px 28px 8px 15px;text-align:center;font:inherit;cursor:pointer}
+.clock-subject-label select option{background:#1a1119;color:#fff}
+.clock-digits{font-size:clamp(48px,11.5vw,172px);line-height:1;font-weight:620;letter-spacing:-.07em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 4px 45px #0009}
+.clock-colon{color:#ee94a9;letter-spacing:-.09em}
+.clock-state{color:#a99da9;font-size:13px;min-height:18px;margin:0}
+.clock-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.clock-action{font-size:13px;font-weight:700;min-width:116px;min-height:44px;padding:11px 20px;border-radius:999px;border:1px solid #ffffff29;background:#ffffff0c;color:#f7f0f4}
+.clock-action.primary{background:#f3a5b6;color:#251017;border-color:#f3a5b6}
+.clock-action.primary:hover:not(:disabled){background:#ffc2cf}
+.clock-action:disabled{opacity:.45}
+.clock-bottom{justify-content:center;color:#837883;font-size:11px;text-align:center}
+.clock-bottom p{margin:0}
+@media(max-width:600px){.study-clock{padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}.clock-brand{font-size:11px}.clock-top-actions{gap:5px}.clock-text-button{padding:8px 10px;font-size:11px}.clock-digits{font-size:clamp(43px,11vw,72px)}.clock-actions{gap:7px}.clock-action{min-width:100px;padding:10px 13px}.clock-bottom{line-height:1.4}}
+@media(max-height:480px){.clock-content{gap:8px;padding:0}.clock-actions{margin-top:0}.clock-bottom{display:none}}
+@media(prefers-reduced-motion:reduce){.clock-aurora i{animation:none!important}}
 .study-clock-mini{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #ffffff2b;border-radius:16px;background:#151827e8;box-shadow:0 10px 40px #0009;backdrop-filter:blur(20px);color:#f5f5ff;max-width:calc(100vw - 24px)}
 .clock-mini-open{border:0;background:none;padding:2px 3px;text-align:left;min-width:0}
 .clock-mini-open small{display:block;font-size:10px;letter-spacing:.06em;color:#c7c9df}
@@ -164,13 +176,20 @@ body.study-clock-mini-active .shell{padding-bottom:105px}
 <section class="groups" id="groups" aria-label="Checklist de matemática"><div class="empty glass" id="empty" hidden>Nenhum conteúdo encontrado. Tente outro filtro ou busca.</div></section><footer><p id="incidenceNote"><strong>Sobre as incidências:</strong> percentuais dos dois levantamentos enviados. Os recortes podem ter abrangências diferentes; “—” significa informação não disponível, não zero. O progresso mede tópicos marcados, não a cobertura estatística da prova.</p><p id="historyNote" hidden><strong>Sobre o índice:</strong> média de dois levantamentos quantitativos normalizados, com categorias coloniais e ditaduras divididas igualmente entre Brasil e América. A terceira fonte, qualitativa, complementa os conteúdos. O índice é uma estimativa estratégica, não a probabilidade de cobrança; não há percentuais específicos por período. Tópicos destacados são prioridades de revisão.</p><p id="geographyNote" hidden><strong>Sobre o índice:</strong> os percentuais temáticos visíveis somam 95,2%; foram agrupados e normalizados para 100% (99,9% após arredondamento). Os demais levantamentos complementam os tópicos e a prioridade qualitativa; o recorte territorial é apresentado separadamente. O índice não é uma probabilidade oficial de cobrança. O bloco de habilidades não possui incidência temática e suas seis marcações entram no progresso geral junto com os conteúdos.</p><p id="literatureNote" hidden><strong>Leituras obrigatórias:</strong> <a href="https://www.fuvest.br/vestibular-da-usp/" target="_blank" rel="noopener noreferrer">lista oficial da FUVEST 2027</a>. Cada uma das nove obras possui duas etapas de estudo, que podem ser marcadas separadamente. O progresso mede etapas realizadas, não incidências de prova.</p><p id="geoPriorityNote" hidden><strong>Reta final · FUVEST 2027:</strong> seleção estratégica baseada no cruzamento do checklist original com as questões discursivas de 2025 e 2026, conforme referências fornecidas. Não representa uma análise estatística de incidência. O progresso desta lista é independente da lista complementar.</p><span id="saveStatus" class="save" role="status">● Progresso salvo neste navegador</span></footer></div>
 <section class="study-clock" id="studyClockView" hidden aria-label="Cronômetro de estudo">
   <div class="clock-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="clock-top">
+    <div class="clock-brand">FUVEST <span>/</span> 2027</div>
+    <div class="clock-top-actions">
+      <button type="button" class="clock-text-button" id="studyClockFullscreen">Tela cheia</button>
+      <button type="button" class="clock-text-button" id="studyClockBack">← Voltar às matérias</button>
+    </div>
+  </div>
   <div class="clock-content">
-    <h1>Cronômetro de estudo</h1>
-    <div class="clock-digits" id="studyClockDigits" role="timer" aria-live="off">00:00:00</div>
+    <label class="clock-subject-label" for="studyClockSubject"><span>Matéria em estudo (opcional)</span><select id="studyClockSubject"><option value="">Sem matéria</option><option value="matematica">Matemática</option><option value="historia">História</option><option value="geografia">Geografia</option><option value="literatura">Literatura</option></select></label>
+    <div class="clock-digits" id="studyClockDigits" role="timer" aria-label="Tempo de estudo: 00:00:00"><span id="studyClockHours">00</span><span class="clock-colon">:</span><span id="studyClockMinutes">00</span><span class="clock-colon">:</span><span id="studyClockSeconds">00</span></div>
     <p class="clock-state" id="studyClockStatus" role="status">Pronto para começar</p>
     <div class="clock-actions"><button type="button" class="clock-action primary" id="studyClockToggle">Iniciar</button><button type="button" class="clock-action" id="studyClockReset" disabled>Zerar</button></div>
-    <p class="clock-note">Continue navegando pelas matérias enquanto o tempo é contado.</p>
   </div>
+  <div class="clock-bottom"><p>O tempo continua salvo ao navegar pelas matérias.</p></div>
 </section></main>
 <aside class="study-clock-mini" id="studyClockMini" hidden aria-label="Cronômetro de estudo flutuante">
   <button type="button" class="clock-mini-open" id="studyClockOpen" aria-label="Abrir cronômetro"><small id="studyClockMiniStatus">Tempo de estudo</small><strong id="studyClockMiniDigits" role="timer" aria-live="off">00:00:00</strong></button>
@@ -831,14 +850,16 @@ selectSubject(subjectFromURL(),{list:geoListFromURL()});
   const clockKey='fuvest2027-study-clock-v1';
   const byId=id=>document.getElementById(id);
   const view=byId('studyClockView'), checklist=byId('studyChecklistView'), mini=byId('studyClockMini'), nav=byId('studyClockNav');
-  const digits=byId('studyClockDigits'), miniDigits=byId('studyClockMiniDigits'), toggle=byId('studyClockToggle'), reset=byId('studyClockReset'), miniToggle=byId('studyClockMiniToggle'), stateLabel=byId('studyClockStatus'), miniLabel=byId('studyClockMiniStatus');
+  const digits=byId('studyClockDigits'), miniDigits=byId('studyClockMiniDigits'), toggle=byId('studyClockToggle'), reset=byId('studyClockReset'), miniToggle=byId('studyClockMiniToggle'), stateLabel=byId('studyClockStatus'), miniLabel=byId('studyClockMiniStatus'), subjectSelect=byId('studyClockSubject'), fullscreen=byId('studyClockFullscreen');
+  const parts=[byId('studyClockHours'),byId('studyClockMinutes'),byId('studyClockSeconds')];
+  const names={matematica:'Matemática',historia:'História',geografia:'Geografia',literatura:'Literatura'};
   const play='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>';
   const pause='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>';
-  let state={elapsed:0,startedAt:null},storageAvailable=true,open=false;
+  let state={elapsed:0,startedAt:null,subject:''},storageAvailable=true,open=false;
   function read(){
     try{
       const raw=JSON.parse(localStorage.getItem(clockKey)||'null');
-      state={elapsed:raw&&Number.isFinite(raw.elapsed)&&raw.elapsed>=0?raw.elapsed:0,startedAt:raw&&Number.isFinite(raw.startedAt)&&raw.startedAt>0?raw.startedAt:null};
+      state={elapsed:raw&&Number.isFinite(raw.elapsed)&&raw.elapsed>=0?raw.elapsed:0,startedAt:raw&&Number.isFinite(raw.startedAt)&&raw.startedAt>0?raw.startedAt:null,subject:raw&&Object.prototype.hasOwnProperty.call(names,raw.subject)?raw.subject:''};
       storageAvailable=true;
     }catch{storageAvailable=false;}
   }
@@ -846,29 +867,30 @@ selectSubject(subjectFromURL(),{list:geoListFromURL()});
     try{localStorage.setItem(clockKey,JSON.stringify(state));storageAvailable=true;}catch{storageAvailable=false;}
   }
   function elapsed(now=Date.now()){return state.elapsed+(state.startedAt===null?0:Math.max(0,now-state.startedAt));}
-  function format(ms){const seconds=Math.floor(ms/1000);return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');}
+  function format(ms){const seconds=Math.floor(ms/1000);return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0'));}
   function refresh(){
-    const text=format(elapsed());
-    if(digits.textContent!==text)digits.textContent=text;
+    const values=format(elapsed()),text=values.join(':');
+    values.forEach((value,i)=>{if(parts[i].textContent!==value)parts[i].textContent=value;});
     if(miniDigits.textContent!==text)miniDigits.textContent=text;
+    if(digits.getAttribute('aria-label')!=='Tempo de estudo: '+text)digits.setAttribute('aria-label','Tempo de estudo: '+text);
   }
   function render(){
     const running=state.startedAt!==null,active=running||state.elapsed>0;
     toggle.textContent=running?'Pausar':active?'Retomar':'Iniciar';
     reset.disabled=!active;
-    const label=(running?'Em estudo':active?'Pausado':'Pronto para começar')+(storageAvailable?'':' · salvamento local indisponível');
-    if(stateLabel.textContent!==label)stateLabel.textContent=label;
-    miniLabel.textContent=running?'Em estudo':'Pausado';
+    stateLabel.textContent=(running?'Em estudo':active?'Pausado':'Pronto para começar')+(storageAvailable?'':' · salvamento local indisponível');
+    miniLabel.textContent=(running?'Em estudo':'Pausado')+(state.subject?' · '+names[state.subject]:'');
     miniToggle.setAttribute('aria-label',running?'Pausar cronômetro':'Retomar cronômetro');
     miniToggle.innerHTML=running?pause:play;
+    subjectSelect.value=state.subject;
     mini.hidden=open||!active;
     document.body.classList.toggle('study-clock-mini-active',!mini.hidden);
     refresh();
   }
   function change(){
     const now=Date.now();
-    if(state.startedAt!==null){state={elapsed:elapsed(now),startedAt:null};}
-    else{state={elapsed:state.elapsed,startedAt:now};}
+    if(state.startedAt!==null){state.elapsed=elapsed(now);state.startedAt=null;}
+    else state.startedAt=now;
     persist();render();
   }
   function syncView(){
@@ -883,17 +905,28 @@ selectSubject(subjectFromURL(),{list:geoListFromURL()});
       nav.removeAttribute('aria-current');
       document.querySelectorAll('.subject-nav a[data-subject]').forEach(a=>{if(a.dataset.subject===subject)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
       document.title='FUVEST 2027 · '+subjects[subject].name+' | Checklist';
+      if(document.fullscreenElement===view)document.exitFullscreen().catch(()=>{});
     }
     render();
   }
   function openClock(){
     if(!open){const url=new URL(location.href);url.searchParams.set('tempo','cronometro');history.pushState(null,'',url);syncView();window.scrollTo(0,0);}
   }
+  function backToSubjects(){
+    const url=new URL(location.href);url.searchParams.delete('tempo');history.pushState(null,'',url);syncView();
+  }
   nav.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();openClock();});
   byId('studyClockOpen').addEventListener('click',openClock);
+  byId('studyClockBack').addEventListener('click',backToSubjects);
   toggle.addEventListener('click',change);
   miniToggle.addEventListener('click',change);
-  reset.addEventListener('click',()=>{if(!confirm('Zerar o tempo deste cronômetro?'))return;state={elapsed:0,startedAt:null};persist();render();});
+  reset.addEventListener('click',()=>{if(!confirm('Zerar o tempo deste cronômetro?'))return;state.elapsed=0;state.startedAt=null;persist();render();});
+  subjectSelect.addEventListener('change',()=>{state.subject=Object.prototype.hasOwnProperty.call(names,subjectSelect.value)?subjectSelect.value:'';persist();render();});
+  fullscreen.addEventListener('click',async()=>{
+    try{if(document.fullscreenElement===view)await document.exitFullscreen();else if(view.requestFullscreen)await view.requestFullscreen();else stateLabel.textContent='Tela cheia indisponível neste navegador';}
+    catch{stateLabel.textContent='Tela cheia indisponível neste navegador';}
+  });
+  document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement===view?'Sair da tela cheia':'Tela cheia';});
   document.querySelectorAll('.subject-nav a[data-subject]').forEach(a=>a.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const wasOpen=open;syncView();if(wasOpen)window.scrollTo(0,0);}));
   window.addEventListener('popstate',syncView);
   window.addEventListener('storage',e=>{if(e.key===clockKey||e.key===null){read();render();}});
